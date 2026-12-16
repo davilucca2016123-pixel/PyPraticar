@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🐍 PyPraticar - Pratique Python</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(135deg, #1e1e2e 0%, #2d2d44 100%);
+    color: #e0e0e0; min-height: 100vh; padding: 20px;
+  }
+  .container { max-width: 1100px; margin: 0 auto; }
+  header {
+    text-align: center; margin-bottom: 30px;
+    padding: 20px; background: rgba(255,255,255,0.05);
+    border-radius: 16px; border: 1px solid rgba(255,255,255,0.1);
+  }
+  h1 { font-size: 2rem; color: #ffd43b; }
+  h1 span { color: #4B8BBE; }
+  .subtitle { color: #aaa; margin-top: 8px; }
+
+  .stats {
+    display: flex; gap: 15px; margin-bottom: 25px; flex-wrap: wrap;
+  }
+  .stat {
+    flex: 1; min-width: 120px; background: rgba(255,255,255,0.05);
+    padding: 15px; border-radius: 12px; text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-value { font-size: 1.8rem; font-weight: bold; color: #ffd43b; }
+  .stat-label { font-size: 0.85rem; color: #aaa; }
+
+  .filters {
+    display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;
+  }
+  .filter-btn {
+    padding: 8px 16px; border-radius: 20px; cursor: pointer;
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    color: #e0e0e0; transition: all 0.2s; font-size: 0.9rem;
+  }
+  .filter-btn:hover { background: rgba(255,255,255,0.15); }
+  .filter-btn.active { background: #4B8BBE; border-color: #4B8BBE; color: #fff; }
+
+  .exercise-list {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 15px;
+  }
+  .exercise-card {
+    background: rgba(255,255,255,0.05); border-radius: 12px; padding: 18px;
+    cursor: pointer; transition: all 0.2s; border: 1px solid rgba(255,255,255,0.1);
+    position: relative;
+  }
+  .exercise-card:hover {
+    transform: translateY(-3px); background: rgba(255,255,255,0.09);
+    border-color: #4B8BBE;
+  }
+  .card-title { font-weight: 600; margin-bottom: 8px; color: #fff; }
+  .card-meta { font-size: 0.8rem; color: #999; display: flex; gap: 10px; }
+  .badge {
+    display: inline-block; padding: 2px 8px; border-radius: 10px;
+    font-size: 0.75rem; font-weight: 600;
+  }
+  .badge-facil { background: #2b8a3e; color: #fff; }
+  .badge-medio { background: #e67700; color: #fff; }
+  .badge-dificil { background: #c92a2a; color: #fff; }
+  .badge-impossivel { background: #5f3dc4; color: #fff; }
+  .badge-solved { background: #4B8BBE; color: #fff; position: absolute;
+                  top: 10px; right: 10px; }
+  .solved-card { border-color: #4B8BBE; }
+
+  /* Modal do exercício */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+    display: none; align-items: center; justify-content: center;
+    padding: 20px; z-index: 100; overflow-y: auto;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: #1e1e2e; border-radius: 16px; padding: 25px;
+    max-width: 800px; width: 100%; max-height: 90vh; overflow-y: auto;
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+  .modal-header h2 { color: #ffd43b; font-size: 1.4rem; }
+  .close-btn {
+    background: none; border: none; color: #aaa; font-size: 1.5rem;
+    cursor: pointer; padding: 5px 10px;
+  }
+  .close-btn:hover { color: #fff; }
+
+  .exercise-desc {
+    background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px;
+    margin-bottom: 15px; line-height: 1.6;
+  }
+  .exercise-desc code {
+    background: rgba(0,0,0,0.4); padding: 2px 6px; border-radius: 4px;
+    color: #ffd43b; font-family: monospace;
+  }
+  .example {
+    background: rgba(75,139,190,0.15); border-left: 3px solid #4B8BBE;
+    padding: 10px; margin: 10px 0; border-radius: 4px;
+    font-family: monospace; font-size: 0.9rem;
+  }
+
+  textarea.code-editor {
+    width: 100%; min-height: 180px; padding: 15px;
+    background: #0d0d17; color: #e0e0e0; border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px; font-family: 'Consolas', monospace; font-size: 14px;
+    resize: vertical; line-height: 1.5;
+  }
+  textarea.code-editor:focus { outline: none; border-color: #4B8BBE; }
+
+  .btn-row { display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap; }
+  button.btn {
+    padding: 10px 20px; border-radius: 8px; cursor: pointer;
+    border: none; font-weight: 600; font-size: 0.95rem;
+    transition: all 0.2s;
+  }
+  .btn-test { background: #2b8a3e; color: #fff; }
+  .btn-test:hover { background: #37b24d; }
+  .btn-hint { background: #e67700; color: #fff; }
+  .btn-hint:hover { background: #f08c00; }
+  .btn-solution { background: #5f3dc4; color: #fff; }
+  .btn-solution:hover { background: #6741d9; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .output {
+    margin-top: 15px; padding: 15px; border-radius: 10px;
+    font-family: monospace; font-size: 0.9rem; white-space: pre-wrap;
+    display: none;
+  }
+  .output.show { display: block; }
+  .output.success { background: rgba(43,138,62,0.2); border: 1px solid #2b8a3e; color: #b2f2bb; }
+  .output.error { background: rgba(201,42,42,0.2); border: 1px solid #c92a2a; color: #ffc9c9; }
+  .output.hint { background: rgba(230,119,0,0.2); border: 1px solid #e67700; color: #ffd8a8; }
+  .output.solution { background: rgba(95,61,196,0.2); border: 1px solid #5f3dc4; color: #d0bfff; }
+
+  .loading {
+    text-align: center; padding: 30px; color: #aaa;
+  }
+  .spinner {
+    display: inline-block; width: 20px; height: 20px;
+    border: 3px solid rgba(255,255,255,0.2); border-top-color: #4B8BBE;
+    border-radius: 50%; animation: spin 0.8s linear infinite;
+    vertical-align: middle; margin-right: 8px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .pyodide-status {
+    padding: 10px 15px; border-radius: 10px; margin-bottom: 20px;
+    font-size: 0.9rem; text-align: center;
+  }
+  .pyodide-status.loading { background: rgba(230,119,0,0.2); color: #ffd8a8; }
+  .pyodide-status.ready { background: rgba(43,138,62,0.2); color: #b2f2bb; }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 1.5rem; }
+    .modal { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>🐍 <span>Py</span>Praticar</h1>
+    <p class="subtitle">Pratique Python de verdade — direto no navegador</p>
+  </header>
+
+  <div id="pyodideStatus" class="pyodide-status loading">
+    <span class="spinner"></span> Carregando interpretador Python (Pyodide)...
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-value" id="statTotal">0</div><div class="stat-label">Total</div></div>
+    <div class="stat"><div class="stat-value" id="statSolved">0</div><div class="stat-label">Resolvidos</div></div>
+    <div class="stat"><div class="stat-value" id="statProgress">0%</div><div class="stat-label">Progresso</div></div>
+  </div>
+
+  <div class="filters" id="filters"></div>
+  <div class="exercise-list" id="exerciseList"></div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle"></h2>
+      <button class="close-btn" onclick="closeModal()">✕</button>
+    </div>
+    <div class="exercise-desc" id="modalDesc"></div>
+    <textarea class="code-editor" id="codeEditor" placeholder="# Escreva seu código Python aqui..."></textarea>
+    <div class="btn-row">
+      <button class="btn btn-test" id="btnTest" onclick="testAnswer()">▶ Testar Resposta</button>
+      <button class="btn btn-hint" onclick="showHint()">💡 Dica</button>
+      <button class="btn btn-solution" onclick="showSolution()">👁 Ver Solução</button>
+    </div>
+    <div class="output" id="output"></div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js"></script>
+<script>
+// ===================== BANCO DE EXERCÍCIOS =====================
+const EXERCISES = [
+  // ---------- FÁCIL ----------
+  {
+    id: 1, level: 'facil', topic: 'Lógica',
+    title: 'Soma de dois números',
+    desc: 'Leia dois números inteiros e imprima a soma deles.<br><br>Use as variáveis <code>a</code> e <code>b</code> com os valores <code>5</code> e <code>3</code> (defina você mesmo no código).',
+    example: 'Saída esperada: 8',
+    hint: 'Em Python, use <code>print(a + b)</code> para imprimir o resultado.',
+    solution: 'a = 5\nb = 3\nprint(a + b)',
+    tests: [
+      { input: 'a=5,b=3', expected: '8' }
+    ],
+    check: (output) => output.trim() === '8'
+  },
+  {
+    id: 2, level: 'facil', topic: 'Variáveis',
+    title: 'Criando uma variável',
+    desc: 'Crie uma variável chamada <code>nome</code> com o valor <code>"Python"</code> e imprima seu conteúdo.',
+    example: 'Saída esperada: Python',
+    hint: 'Use <code>nome = "Python"</code> e depois <code>print(nome)</code>.',
+    solution: 'nome = "Python"\nprint(nome)',
+    check: (output) => output.trim() === 'Python'
+  },
+  {
+    id: 3, level: 'facil', topic: 'Condições',
+    title: 'Par ou ímpar?',
+    desc: 'Dado o número <code>n = 7</code>, imprima <code>"par"</code> se ele for par, ou <code>"ímpar"</code> se for ímpar.',
+    example: 'Saída esperada: ímpar',
+    hint: 'Use o operador <code>%</code> (módulo). <code>n % 2 == 0</code> significa que é par.',
+    solution: 'n = 7\nif n % 2 == 0:\n    print("par")\nelse:\n    print("ímpar")',
+    check: (output) => output.trim() === 'ímpar'
+  },
+  {
+    id: 4, level: 'facil', topic: 'Repetições',
+    title: 'Contando de 1 a 5',
+    desc: 'Use um laço <code>for</code> para imprimir os números de 1 a 5, um por linha.',
+    example: 'Saída esperada:\n1\n2\n3\n4\n5',
+    hint: 'Use <code>for i in range(1, 6):</code> e imprima <code>i</code>.',
+    solution: 'for i in range(1, 6):\n    print(i)',
+    check: (output) => output.trim().split('\n').map(s=>s.trim()).join(',') === '1,2,3,4,5'
+  },
+  {
+    id: 5, level: 'facil', topic: 'Funções',
+    title: 'Função de saudação',
+    desc: 'Crie uma função <code>saudacao()</code> que imprima <code>"Olá, mundo!"</code> e chame-a.',
+    example: 'Saída esperada: Olá, mundo!',
+    hint: 'Defina com <code>def saudacao():</code> e dentro <code>print("Olá, mundo!")</code>.',
+    solution: 'def saudacao():\n    print("Olá, mundo!")\nsaudacao()',
+    check: (output) => output.trim() === 'Olá, mundo!'
+  },
+
+  // ---------- MÉDIO ----------
+  {
+    id: 6, level: 'medio', topic: 'Condições',
+    title: 'Maior de três números',
+    desc: 'Dados <code>a = 10</code>, <code>b = 25</code>, <code>c = 15</code>, imprima qual é o maior.',
+    example: 'Saída esperada: 25',
+    hint: 'Você pode usar <code>max(a, b, c)</code> ou cadeias de <code>if/elif</code>.',
+    solution: 'a, b, c = 10, 25, 15\nprint(max(a, b, c))',
+    check: (output) => output.trim() === '25'
+  },
+  {
+    id: 7, level: 'medio', topic: 'Repetições',
+    title: 'Tabuada do 7',
+    desc: 'Imprima a tabuada do 7 (de 1 a 10) no formato <code>7 x 1 = 7</code>.',
+    example: 'Saída esperada (primeira linha): 7 x 1 = 7',
+    hint: 'Use <code>for i in range(1, 11):</code> e <code>print(f"7 x {i} = {7*i}")</code>.',
+    solution: 'for i in range(1, 11):\n    print(f"7 x {i} = {7*i}")',
+    check: (output) => {
+      const lines = output.trim().split('\n').map(s=>s.trim());
+      return lines.length === 10 && lines[0] === '7 x 1 = 7' && lines[9] === '7 x 10 = 70';
+    }
+  },
+  {
+    id: 8, level: 'medio', topic: 'Funções',
+    title: 'Função que soma uma lista',
+    desc: 'Crie uma função <code>somar_lista(lista)</code> que retorna a soma dos números de uma lista. Teste com <code>[1, 2, 3, 4, 5]</code> e imprima o resultado.',
+    example: 'Saída esperada: 15',
+    hint: 'Você pode usar <code>sum(lista)</code> ou um laço <code>for</code>.',
+    solution: 'def somar_lista(lista):\n    return sum(lista)\nprint(somar_lista([1, 2, 3, 4, 5]))',
+    check: (output) => output.trim() === '15'
+  },
+  {
+    id: 9, level: 'medio', topic: 'Lógica',
+    title: 'Fatorial de 5',
+    desc: 'Calcule o fatorial de 5 (5! = 5×4×3×2×1) e imprima o resultado.',
+    example: 'Saída esperada: 120',
+    hint: 'Use um laço: comece com <code>resultado = 1</code> e multiplique por cada número de 1 a 5.',
+    solution: 'resultado = 1\nfor i in range(1, 6):\n    resultado *= i\nprint(resultado)',
+    check: (output) => output.trim() === '120'
+  },
+  {
+    id: 10, level: 'medio', topic: 'Variáveis',
+    title: 'Inverter string',
+    desc: 'Dada a string <code>s = "Python"</code>, imprima a string invertida (<code>"nohtyP"</code>).',
+    example: 'Saída esperada: nohtyP',
+    hint: 'Em Python você pode usar slicing: <code>s[::-1]</code>.',
+    solution: 's = "Python"\nprint(s[::-1])',
+    check: (output) => output.trim() === 'nohtyP'
+  },
+
+  // ---------- DIFÍCIL ----------
+  {
+    id: 11, level: 'dificil', topic: 'Repetições',
+    title: 'Números primos até 30',
+    desc: 'Imprima todos os números primos entre 2 e 30, um por linha.',
+    example: 'Saída esperada: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29',
+    hint: 'Um número é primo se só for divisível por 1 e por ele mesmo. Use laço dentro de laço.',
+    solution: 'for n in range(2, 31):\n    primo = True\n    for i in range(2, n):\n        if n % i == 0:\n            primo = False\n            break\n    if primo:\n        print(n)',
+    check: (output) => output.trim().split('\n').map(s=>s.trim()).join(',') === '2,3,5,7,11,13,17,19,23,29'
+  },
+  {
+    id: 12, level: 'dificil', topic: 'Funções',
+    title: 'Fibonacci (10 primeiros)',
+    desc: 'Crie uma função <code>fibonacci(n)</code> que retorna os <code>n</code> primeiros números de Fibonacci. Imprima os 10 primeiros como lista.',
+    example: 'Saída esperada: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]',
+    hint: 'Comece com <code>a, b = 0, 1</code> e vá atualizando dentro de um laço.',
+    solution: 'def fibonacci(n):\n    seq = []\n    a, b = 0, 1\n    for _ in range(n):\n        seq.append(a)\n        a, b = b, a + b\n    return seq\nprint(fibonacci(10))',
+    check: (output) => output.replace(/\s/g,'') === '[0,1,1,2,3,5,8,13,21,34]'
+  },
+  {
+    id: 13, level: 'dificil', topic: 'Lógica',
+    title: 'Palíndromo',
+    desc: 'Verifique se a palavra <code>"arara"</code> é um palíndromo (lê-se igual de trás pra frente). Imprima <code>True</code> ou <code>False</code>.',
+    example: 'Saída esperada: True',
+    hint: 'Compare a string com ela mesma invertida: <code>palavra == palavra[::-1]</code>.',
+    solution: 'palavra = "arara"\nprint(palavra == palavra[::-1])',
+    check: (output) => output.trim().toLowerCase() === 'true'
+  },
+  {
+    id: 14, level: 'dificil', topic: 'Condições',
+    title: 'Classificação de idade',
+    desc: 'Dada <code>idade = 25</code>, imprima: <code>"criança"</code> se < 12, <code>"adolescente"</code> se 12-17, <code>"adulto"</code> se 18-59, <code>"idoso"</code> se ≥ 60.',
+    example: 'Saída esperada: adulto',
+    hint: 'Use <code>if/elif/else</code> em ordem crescente.',
+    solution: 'idade = 25\nif idade < 12:\n    print("criança")\nelif idade < 18:\n    print("adolescente")\nelif idade < 60:\n    print("adulto")\nelse:\n    print("idoso")',
+    check: (output) => output.trim() === 'adulto'
+  },
+
+  // ---------- IMPOSSÍVEL ----------
+  {
+    id: 15, level: 'impossivel', topic: 'Lógica',
+    title: 'FizzBuzz clássico',
+    desc: 'Imprima números de 1 a 30. Para múltiplos de 3, imprima <code>"Fizz"</code>. Para múltiplos de 5, <code>"Buzz"</code>. Para múltiplos de ambos, <code>"FizzBuzz"</code>. Caso contrário, o próprio número.',
+    example: 'Saída esperada: 1, 2, Fizz, 4, Buzz, Fizz, ..., FizzBuzz',
+    hint: 'Verifique primeiro "FizzBuzz" (múltiplo de 15), depois "Fizz", depois "Buzz". Ordem importa!',
+    solution: 'for i in range(1, 31):\n    if i % 15 == 0:\n        print("FizzBuzz")\n    elif i % 3 == 0:\n        print("Fizz")\n    elif i % 5 == 0:\n        print("Buzz")\n    else:\n        print(i)',
+    check: (output) => {
+      const lines = output.trim().split('\n').map(s=>s.trim());
+      return lines.length === 30 && lines[2] === 'Fizz' && lines[4] === 'Buzz' &&
+             lines[14] === 'FizzBuzz' && lines[29] === 'FizzBuzz' && lines[0] === '1';
+    }
+  },
+  {
+    id: 16, level: 'impossivel', topic: 'Funções',
+    title: 'Contador de vogais',
+    desc: 'Crie uma função <code>contar_vogais(texto)</code> que retorna quantas vogais existem em uma string. Teste com <code>"programação"</code> e imprima o resultado.',
+    example: 'Saída esperada: 5',
+    hint: 'Defina <code>vogais = "aeiouáéíóú"</code> e conte com um laço ou <code>sum()</code>.',
+    solution: 'def contar_vogais(texto):\n    vogais = "aeiouáéíóúàèìòùâêîôûãõ"\n    return sum(1 for c in texto.lower() if c in vogais)\nprint(contar_vogais("programação"))',
+    check: (output) => output.trim() === '5'
+  },
+  {
+    id: 17, level: 'impossivel', topic: 'Lógica',
+    title: 'Bubble Sort manual',
+    desc: 'Ordene a lista <code>[64, 34, 25, 12, 22, 11, 90]</code> usando o algoritmo Bubble Sort (sem usar <code>sorted()</code>). Imprima a lista final.',
+    example: 'Saída esperada: [11, 12, 22, 25, 34, 64, 90]',
+    hint: 'Laço externo de <code>0</code> a <code>n-1</code>, laço interno comparando elementos adjacentes e trocando se estiverem fora de ordem.',
+    solution: 'lista = [64, 34, 25, 12, 22, 11, 90]\nn = len(lista)\nfor i in range(n):\n    for j in range(0, n - i - 1):\n        if lista[j] > lista[j + 1]:\n            lista[j], lista[j + 1] = lista[j + 1], lista[j]\nprint(lista)',
+    check: (output) => output.replace(/\s/g,'') === '[11,12,22,25,34,64,90]'
+  },
+  {
+    id: 18, level: 'impossivel', topic: 'Funções',
+    title: 'Recursão: potência',
+    desc: 'Crie uma função <b>recursiva</b> <code>potencia(base, exp)</code> que calcule <code>base ** exp</code> sem usar o operador <code>**</code> nem <code>pow()</code>. Teste <code>potencia(2, 10)</code> e imprima.',
+    example: 'Saída esperada: 1024',
+    hint: 'Caso base: se <code>exp == 0</code>, retorne <code>1</code>. Senão, retorne <code>base * potencia(base, exp - 1)</code>.',
+    solution: 'def potencia(base, exp):\n    if exp == 0:\n        return 1\n    return base * potencia(base, exp - 1)\nprint(potencia(2, 10))',
+    check: (output) => output.trim() === '1024'
+  }
+];
+
+// ===================== ESTADO =====================
+let pyodide = null;
+let pyodideReady = false;
+let currentExercise = null;
+let currentFilter = 'all';
+let solved = new Set(JSON.parse(localStorage.getItem('pypraticar_solved') || '[]'));
+
+// ===================== INICIALIZAÇÃO =====================
+async function initPyodide() {
+  try {
+    pyodide = await loadPyodide();
+    pyodideReady = true;
+    const status = document.getElementById('pyodideStatus');
+    status.className = 'pyodide-status ready';
+    status.innerHTML = '✅ Python pronto! Escolha um exercício abaixo.';
+  } catch (e) {
+    document.getElementById('pyodideStatus').innerHTML =
+      '❌ Erro ao carregar Python: ' + e.message;
+  }
+}
+
+function renderFilters() {
+  const levels = [
+    { key: 'all', label: 'Todos' },
+    { key: 'facil', label: '🟢 Fácil' },
+    { key: 'medio', label: '🟡 Médio' },
+    { key: 'dificil', label: '🔴 Difícil' },
+    { key: 'impossivel', label: '🟣 Impossível' }
+  ];
+  const container = document.getElementById('filters');
+  container.innerHTML = levels.map(l =>
+    `<button class="filter-btn ${currentFilter === l.key ? 'active' : ''}"
+             onclick="setFilter('${l.key}')">${l.label}</button>`
+  ).join('');
+}
+
+function setFilter(key) {
+  currentFilter = key;
+  renderFilters();
+  renderExercises();
+}
+
+function renderExercises() {
+  const list = document.getElementById('exerciseList');
+  const filtered = currentFilter === 'all'
+    ? EXERCISES
+    : EXERCISES.filter(e => e.level === currentFilter);
+
+  list.innerHTML = filtered.map(ex => {
+    const isSolved = solved.has(ex.id);
+    return `
+      <div class="exercise-card ${isSolved ? 'solved-card' : ''}"
+           onclick="openExercise(${ex.id})">
+        ${isSolved ? '<span class="badge badge-solved">✓ Resolvido</span>' : ''}
+        <div class="card-title">${ex.title}</div>
+        <div class="card-meta">
+          <span class="badge badge-${ex.level}">${capitalize(ex.level)}</span>
+          <span>${ex.topic}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  updateStats();
+}
+
+function capitalize(s) {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+function updateStats() {
+  const total = EXERCISES.length;
+  const solvedCount = solved.size;
+  document.getElementById('statTotal').textContent = total;
+  document.getElementById('statSolved').textContent = solvedCount;
+  document.getElementById('statProgress').textContent =
+    Math.round((solvedCount / total) * 100) + '%';
+}
+
+// ===================== MODAL =====================
+function openExercise(id) {
+  currentExercise = EXERCISES.find(e => e.id === id);
+  document.getElementById('modalTitle').textContent =
+    `[${capitalize(currentExercise.level)}] ${currentExercise.title}`;
+  document.getElementById('modalDesc').innerHTML =
+    currentExercise.desc + (currentExercise.example
+      ? `<div class="example">${currentExercise.example.replace(/\n/g, '<br>')}</div>`
+      : '');
+  document.getElementById('codeEditor').value =
+    localStorage.getItem('pypraticar_code_' + id) || '';
+  hideOutput();
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal() {
+  if (currentExercise) {
+    localStorage.setItem('pypraticar_code_' + currentExercise.id,
+      document.getElementById('codeEditor').value);
+  }
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+// ===================== EXECUÇÃO =====================
+async function testAnswer() {
+  if (!pyodideReady) {
+    showOutput('⏳ Aguarde o Python carregar...', 'error');
+    return;
+  }
+
+  const code = document.getElementById('codeEditor').value;
+  if (!code.trim()) {
+    showOutput('⚠️ Escreva algum código antes de testar.', 'error');
+    return;
+  }
+
+  const btn = document.getElementById('btnTest');
+  btn.disabled = true;
+  btn.textContent = '⏳ Testando...';
+
+  try {
+    // Captura stdout do Python
+    pyodide.runPython(`
+import sys, io
+sys.stdout = io.StringIO()
+    `);
+
+    await pyodide.runPythonAsync(code);
+    const output = pyodide.runPython(`sys.stdout.getvalue()`);
+    pyodide.runPython(`sys.stdout = sys.__stdout__`);
+
+    if (currentExercise.check(output)) {
+      showOutput('✅ Parabéns! Sua resposta está correta!\n\n📤 Saída:\n' + output, 'success');
+      if (!solved.has(currentExercise.id)) {
+        solved.add(currentExercise.id);
+        localStorage.setItem('pypraticar_solved', JSON.stringify([...solved]));
+        renderExercises();
+      }
+    } else {
+      showOutput('❌ Ainda não está correto.\n\n📤 Sua saída:\n' + output +
+        '\n\n💡 ' + currentExercise.hint, 'error');
+    }
+  } catch (err) {
+    pyodide.runPython(`sys.stdout = sys.__stdout__`);
+    showOutput('⚠️ Erro no Python:\n' + err.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = '▶ Testar Resposta';
+  }
+}
+
+function showHint() {
+  showOutput('💡 DICA:\n' + currentExercise.hint, 'hint');
+}
+
+function showSolution() {
+  if (!confirm('Tem certeza? Ver a solução antes de tentar reduz o aprendizado.')) return;
+  showOutput('📖 SOLUÇÃO:\n' + currentExercise.solution, 'solution');
+}
+
+function showOutput(text, type) {
+  const out = document.getElementById('output');
+  out.textContent = text;
+  out.className = 'output show ' + type;
+  out.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function hideOutput() {
+  const out = document.getElementById('output');
+  out.className = 'output';
+}
+
+// ===================== START =====================
+renderFilters();
+renderExercises();
+initPyodide();
+
+// Fecha modal com ESC
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+// Salva código ao digitar
+document.getElementById('codeEditor').addEventListener('input', e => {
+  if (currentExercise) {
+    localStorage.setItem('pypraticar_code_' + currentExercise.id, e.target.value);
+  }
+});
+</script>
+</body>
+</html>
