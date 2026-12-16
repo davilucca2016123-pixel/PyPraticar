@@ -21,9 +21,7 @@
   h1 span { color: #4B8BBE; }
   .subtitle { color: #aaa; margin-top: 8px; }
 
-  .stats {
-    display: flex; gap: 15px; margin-bottom: 25px; flex-wrap: wrap;
-  }
+  .stats { display: flex; gap: 15px; margin-bottom: 25px; flex-wrap: wrap; }
   .stat {
     flex: 1; min-width: 120px; background: rgba(255,255,255,0.05);
     padding: 15px; border-radius: 12px; text-align: center;
@@ -32,9 +30,7 @@
   .stat-value { font-size: 1.8rem; font-weight: bold; color: #ffd43b; }
   .stat-label { font-size: 0.85rem; color: #aaa; }
 
-  .filters {
-    display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;
-  }
+  .filters { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
   .filter-btn {
     padding: 8px 16px; border-radius: 20px; cursor: pointer;
     background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
@@ -58,19 +54,14 @@
   }
   .card-title { font-weight: 600; margin-bottom: 8px; color: #fff; }
   .card-meta { font-size: 0.8rem; color: #999; display: flex; gap: 10px; }
-  .badge {
-    display: inline-block; padding: 2px 8px; border-radius: 10px;
-    font-size: 0.75rem; font-weight: 600;
-  }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; font-weight: 600; }
   .badge-facil { background: #2b8a3e; color: #fff; }
   .badge-medio { background: #e67700; color: #fff; }
   .badge-dificil { background: #c92a2a; color: #fff; }
   .badge-impossivel { background: #5f3dc4; color: #fff; }
-  .badge-solved { background: #4B8BBE; color: #fff; position: absolute;
-                  top: 10px; right: 10px; }
+  .badge-solved { background: #4B8BBE; color: #fff; position: absolute; top: 10px; right: 10px; }
   .solved-card { border-color: #4B8BBE; }
 
-  /* Modal do exercício */
   .modal-overlay {
     position: fixed; inset: 0; background: rgba(0,0,0,0.7);
     display: none; align-items: center; justify-content: center;
@@ -84,20 +75,14 @@
   }
   .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
   .modal-header h2 { color: #ffd43b; font-size: 1.4rem; }
-  .close-btn {
-    background: none; border: none; color: #aaa; font-size: 1.5rem;
-    cursor: pointer; padding: 5px 10px;
-  }
+  .close-btn { background: none; border: none; color: #aaa; font-size: 1.5rem; cursor: pointer; padding: 5px 10px; }
   .close-btn:hover { color: #fff; }
 
   .exercise-desc {
     background: rgba(255,255,255,0.05); padding: 15px; border-radius: 10px;
     margin-bottom: 15px; line-height: 1.6;
   }
-  .exercise-desc code {
-    background: rgba(0,0,0,0.4); padding: 2px 6px; border-radius: 4px;
-    color: #ffd43b; font-family: monospace;
-  }
+  .exercise-desc code { background: rgba(0,0,0,0.4); padding: 2px 6px; border-radius: 4px; color: #ffd43b; font-family: monospace; }
   .example {
     background: rgba(75,139,190,0.15); border-left: 3px solid #4B8BBE;
     padding: 10px; margin: 10px 0; border-radius: 4px;
@@ -115,13 +100,14 @@
   .btn-row { display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap; }
   button.btn {
     padding: 10px 20px; border-radius: 8px; cursor: pointer;
-    border: none; font-weight: 600; font-size: 0.95rem;
-    transition: all 0.2s;
+    border: none; font-weight: 600; font-size: 0.95rem; transition: all 0.2s;
   }
   .btn-test { background: #2b8a3e; color: #fff; }
   .btn-test:hover { background: #37b24d; }
   .btn-hint { background: #e67700; color: #fff; }
   .btn-hint:hover { background: #f08c00; }
+  .btn-explain { background: #1971c2; color: #fff; }
+  .btn-explain:hover { background: #1c7ed6; }
   .btn-solution { background: #5f3dc4; color: #fff; }
   .btn-solution:hover { background: #6741d9; }
   button:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -136,10 +122,12 @@
   .output.error { background: rgba(201,42,42,0.2); border: 1px solid #c92a2a; color: #ffc9c9; }
   .output.hint { background: rgba(230,119,0,0.2); border: 1px solid #e67700; color: #ffd8a8; }
   .output.solution { background: rgba(95,61,196,0.2); border: 1px solid #5f3dc4; color: #d0bfff; }
-
-  .loading {
-    text-align: center; padding: 30px; color: #aaa;
+  .output.explain {
+    background: rgba(25,113,194,0.2); border: 1px solid #1971c2;
+    color: #a5d8ff; white-space: pre-wrap; line-height: 1.7;
   }
+
+  .loading { text-align: center; padding: 30px; color: #aaa; }
   .spinner {
     display: inline-block; width: 20px; height: 20px;
     border: 3px solid rgba(255,255,255,0.2); border-top-color: #4B8BBE;
@@ -148,10 +136,7 @@
   }
   @keyframes spin { to { transform: rotate(360deg); } }
 
-  .pyodide-status {
-    padding: 10px 15px; border-radius: 10px; margin-bottom: 20px;
-    font-size: 0.9rem; text-align: center;
-  }
+  .pyodide-status { padding: 10px 15px; border-radius: 10px; margin-bottom: 20px; font-size: 0.9rem; text-align: center; }
   .pyodide-status.loading { background: rgba(230,119,0,0.2); color: #ffd8a8; }
   .pyodide-status.ready { background: rgba(43,138,62,0.2); color: #b2f2bb; }
 
@@ -182,7 +167,6 @@
   <div class="exercise-list" id="exerciseList"></div>
 </div>
 
-<!-- Modal -->
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal">
     <div class="modal-header">
@@ -194,6 +178,7 @@
     <div class="btn-row">
       <button class="btn btn-test" id="btnTest" onclick="testAnswer()">▶ Testar Resposta</button>
       <button class="btn btn-hint" onclick="showHint()">💡 Dica</button>
+      <button class="btn btn-explain" onclick="showExplanation()">📚 Explicar solução</button>
       <button class="btn btn-solution" onclick="showSolution()">👁 Ver Solução</button>
     </div>
     <div class="output" id="output"></div>
@@ -202,19 +187,15 @@
 
 <script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js"></script>
 <script>
-// ===================== BANCO DE EXERCÍCIOS =====================
 const EXERCISES = [
-  // ---------- FÁCIL ----------
   {
     id: 1, level: 'facil', topic: 'Lógica',
     title: 'Soma de dois números',
-    desc: 'Leia dois números inteiros e imprima a soma deles.<br><br>Use as variáveis <code>a</code> e <code>b</code> com os valores <code>5</code> e <code>3</code> (defina você mesmo no código).',
+    desc: 'Leia dois números inteiros e imprima a soma deles.<br><br>Use as variáveis <code>a</code> e <code>b</code> com os valores <code>5</code> e <code>3</code>.',
     example: 'Saída esperada: 8',
     hint: 'Em Python, use <code>print(a + b)</code> para imprimir o resultado.',
     solution: 'a = 5\nb = 3\nprint(a + b)',
-    tests: [
-      { input: 'a=5,b=3', expected: '8' }
-    ],
+    explanation: 'Linha 1 → a = 5: cria uma variável chamada a e guarda o número 5 dentro dela.\nLinha 2 → b = 3: cria outra variável b com o valor 3.\nLinha 3 → print(a + b): soma os valores de a e b (5 + 3 = 8) e mostra o resultado na tela.',
     check: (output) => output.trim() === '8'
   },
   {
@@ -224,15 +205,17 @@ const EXERCISES = [
     example: 'Saída esperada: Python',
     hint: 'Use <code>nome = "Python"</code> e depois <code>print(nome)</code>.',
     solution: 'nome = "Python"\nprint(nome)',
+    explanation: 'Linha 1 → nome = "Python": cria a variável nome e guarda o texto Python.\nLinha 2 → print(nome): mostra na tela o conteúdo da variável (Python).',
     check: (output) => output.trim() === 'Python'
   },
   {
     id: 3, level: 'facil', topic: 'Condições',
     title: 'Par ou ímpar?',
-    desc: 'Dado o número <code>n = 7</code>, imprima <code>"par"</code> se ele for par, ou <code>"ímpar"</code> se for ímpar.',
+    desc: 'Dado o número <code>n = 7</code>, imprima <code>"par"</code> se for par, ou <code>"ímpar"</code> se for ímpar.',
     example: 'Saída esperada: ímpar',
     hint: 'Use o operador <code>%</code> (módulo). <code>n % 2 == 0</code> significa que é par.',
     solution: 'n = 7\nif n % 2 == 0:\n    print("par")\nelse:\n    print("ímpar")',
+    explanation: 'Linha 1 → n = 7: define o número a ser analisado.\nLinha 2 → if n % 2 == 0: o operador % (módulo) devolve o resto da divisão. Se o resto for 0, é par.\nLinha 3 → print("par"): executada só quando a condição é verdadeira.\nLinha 4 → else: caso contrário.\nLinha 5 → print("ímpar"): mostra ímpar.',
     check: (output) => output.trim() === 'ímpar'
   },
   {
@@ -242,6 +225,7 @@ const EXERCISES = [
     example: 'Saída esperada:\n1\n2\n3\n4\n5',
     hint: 'Use <code>for i in range(1, 6):</code> e imprima <code>i</code>.',
     solution: 'for i in range(1, 6):\n    print(i)',
+    explanation: 'Linha 1 → for i in range(1, 6): o range(1, 6) gera 1, 2, 3, 4, 5 (o 6 fica de fora). A cada volta, i recebe o próximo valor.\nLinha 2 → print(i): imprime o valor atual de i. O laço repete até o range acabar.',
     check: (output) => output.trim().split('\n').map(s=>s.trim()).join(',') === '1,2,3,4,5'
   },
   {
@@ -251,10 +235,9 @@ const EXERCISES = [
     example: 'Saída esperada: Olá, mundo!',
     hint: 'Defina com <code>def saudacao():</code> e dentro <code>print("Olá, mundo!")</code>.',
     solution: 'def saudacao():\n    print("Olá, mundo!")\nsaudacao()',
+    explanation: 'Linha 1 → def saudacao(): define uma função chamada saudacao (bloco reutilizável).\nLinha 2 → print("Olá, mundo!"): corpo da função — o que ela faz quando é chamada. Note a indentação (4 espaços).\nLinha 3 → saudacao(): chama a função, executando o código de dentro dela.',
     check: (output) => output.trim() === 'Olá, mundo!'
   },
-
-  // ---------- MÉDIO ----------
   {
     id: 6, level: 'medio', topic: 'Condições',
     title: 'Maior de três números',
@@ -262,6 +245,7 @@ const EXERCISES = [
     example: 'Saída esperada: 25',
     hint: 'Você pode usar <code>max(a, b, c)</code> ou cadeias de <code>if/elif</code>.',
     solution: 'a, b, c = 10, 25, 15\nprint(max(a, b, c))',
+    explanation: 'Linha 1 → a, b, c = 10, 25, 15: atribuição múltipla — cria três variáveis de uma vez.\nLinha 2 → print(max(a, b, c)): max() é uma função nativa que devolve o maior valor entre os argumentos. Aqui retorna 25.',
     check: (output) => output.trim() === '25'
   },
   {
@@ -271,6 +255,7 @@ const EXERCISES = [
     example: 'Saída esperada (primeira linha): 7 x 1 = 7',
     hint: 'Use <code>for i in range(1, 11):</code> e <code>print(f"7 x {i} = {7*i}")</code>.',
     solution: 'for i in range(1, 11):\n    print(f"7 x {i} = {7*i}")',
+    explanation: 'Linha 1 → for i in range(1, 11): repete o bloco 10 vezes, com i valendo de 1 a 10.\nLinha 2 → print(f"7 x {i} = {7*i}"): f-string permite colocar valores dentro do texto usando { }. Aqui mostramos "7 x i = resultado".',
     check: (output) => {
       const lines = output.trim().split('\n').map(s=>s.trim());
       return lines.length === 10 && lines[0] === '7 x 1 = 7' && lines[9] === '7 x 10 = 70';
@@ -283,6 +268,7 @@ const EXERCISES = [
     example: 'Saída esperada: 15',
     hint: 'Você pode usar <code>sum(lista)</code> ou um laço <code>for</code>.',
     solution: 'def somar_lista(lista):\n    return sum(lista)\nprint(somar_lista([1, 2, 3, 4, 5]))',
+    explanation: 'Linha 1 → def somar_lista(lista): define uma função que recebe uma lista como parâmetro.\nLinha 2 → return sum(lista): sum() soma todos os números da lista e o return devolve esse valor.\nLinha 3 → print(somar_lista([1, 2, 3, 4, 5])): chama a função passando a lista e imprime o retorno (15).',
     check: (output) => output.trim() === '15'
   },
   {
@@ -292,6 +278,7 @@ const EXERCISES = [
     example: 'Saída esperada: 120',
     hint: 'Use um laço: comece com <code>resultado = 1</code> e multiplique por cada número de 1 a 5.',
     solution: 'resultado = 1\nfor i in range(1, 6):\n    resultado *= i\nprint(resultado)',
+    explanation: 'Linha 1 → resultado = 1: variável que vai acumular o fatorial. Começa em 1 (multiplicação).\nLinha 2 → for i in range(1, 6): percorre 1, 2, 3, 4, 5.\nLinha 3 → resultado *= i: equivale a resultado = resultado * i. Multiplica o acumulador por cada número.\nLinha 4 → print(resultado): mostra 120.',
     check: (output) => output.trim() === '120'
   },
   {
@@ -301,10 +288,9 @@ const EXERCISES = [
     example: 'Saída esperada: nohtyP',
     hint: 'Em Python você pode usar slicing: <code>s[::-1]</code>.',
     solution: 's = "Python"\nprint(s[::-1])',
+    explanation: 'Linha 1 → s = "Python": guarda a string.\nLinha 2 → print(s[::-1]): slicing com passo -1 — percorre a string de trás para frente, invertendo-a. Vira "nohtyP".',
     check: (output) => output.trim() === 'nohtyP'
   },
-
-  // ---------- DIFÍCIL ----------
   {
     id: 11, level: 'dificil', topic: 'Repetições',
     title: 'Números primos até 30',
@@ -312,6 +298,7 @@ const EXERCISES = [
     example: 'Saída esperada: 2, 3, 5, 7, 11, 13, 17, 19, 23, 29',
     hint: 'Um número é primo se só for divisível por 1 e por ele mesmo. Use laço dentro de laço.',
     solution: 'for n in range(2, 31):\n    primo = True\n    for i in range(2, n):\n        if n % i == 0:\n            primo = False\n            break\n    if primo:\n        print(n)',
+    explanation: 'Linha 1 → for n in range(2, 31): testa cada número de 2 a 30.\nLinha 2 → primo = True: assume que é primo até provar o contrário.\nLinha 3 → for i in range(2, n): testa possíveis divisores (de 2 até n-1).\nLinha 4 → if n % i == 0: se n for divisível por i, não é primo.\nLinha 5 → primo = False: marca como não primo.\nLinha 6 → break: sai do laço interno (não precisa testar mais divisores).\nLinha 7 → if primo: só imprime se continuou sendo primo.\nLinha 8 → print(n): mostra o número primo.',
     check: (output) => output.trim().split('\n').map(s=>s.trim()).join(',') === '2,3,5,7,11,13,17,19,23,29'
   },
   {
@@ -321,6 +308,7 @@ const EXERCISES = [
     example: 'Saída esperada: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]',
     hint: 'Comece com <code>a, b = 0, 1</code> e vá atualizando dentro de um laço.',
     solution: 'def fibonacci(n):\n    seq = []\n    a, b = 0, 1\n    for _ in range(n):\n        seq.append(a)\n        a, b = b, a + b\n    return seq\nprint(fibonacci(10))',
+    explanation: 'Linha 1 → def fibonacci(n): função que recebe a quantidade de termos.\nLinha 2 → seq = []: lista vazia que vai guardar a sequência.\nLinha 3 → a, b = 0, 1: os dois primeiros números de Fibonacci.\nLinha 4 → for _ in range(n): repete n vezes. O _ indica que a variável do laço não é usada.\nLinha 5 → seq.append(a): adiciona o valor atual de a na lista.\nLinha 6 → a, b = b, a + b: atualiza — o próximo a vira o b antigo, e o próximo b é a soma dos dois.\nLinha 7 → return seq: devolve a lista completa.\nLinha 8 → print(fibonacci(10)): chama a função e imprime os 10 primeiros.',
     check: (output) => output.replace(/\s/g,'') === '[0,1,1,2,3,5,8,13,21,34]'
   },
   {
@@ -330,6 +318,7 @@ const EXERCISES = [
     example: 'Saída esperada: True',
     hint: 'Compare a string com ela mesma invertida: <code>palavra == palavra[::-1]</code>.',
     solution: 'palavra = "arara"\nprint(palavra == palavra[::-1])',
+    explanation: 'Linha 1 → palavra = "arara": string a ser verificada.\nLinha 2 → print(palavra == palavra[::-1]): compara a palavra original com ela invertida. O == devolve True se forem iguais e False caso contrário.',
     check: (output) => output.trim().toLowerCase() === 'true'
   },
   {
@@ -339,10 +328,9 @@ const EXERCISES = [
     example: 'Saída esperada: adulto',
     hint: 'Use <code>if/elif/else</code> em ordem crescente.',
     solution: 'idade = 25\nif idade < 12:\n    print("criança")\nelif idade < 18:\n    print("adolescente")\nelif idade < 60:\n    print("adulto")\nelse:\n    print("idoso")',
+    explanation: 'Linha 1 → idade = 25: valor a ser classificado.\nLinha 2 → if idade < 12: primeira condição (criança).\nLinha 3 → print("criança"): executada se a condição acima for verdadeira.\nLinha 4 → elif idade < 18: só é testada se a anterior foi falsa (adolescente).\nLinha 6 → elif idade < 60: idem para adulto.\nLinha 8 → else: caso nenhuma tenha sido verdadeira (idoso).',
     check: (output) => output.trim() === 'adulto'
   },
-
-  // ---------- IMPOSSÍVEL ----------
   {
     id: 15, level: 'impossivel', topic: 'Lógica',
     title: 'FizzBuzz clássico',
@@ -350,6 +338,7 @@ const EXERCISES = [
     example: 'Saída esperada: 1, 2, Fizz, 4, Buzz, Fizz, ..., FizzBuzz',
     hint: 'Verifique primeiro "FizzBuzz" (múltiplo de 15), depois "Fizz", depois "Buzz". Ordem importa!',
     solution: 'for i in range(1, 31):\n    if i % 15 == 0:\n        print("FizzBuzz")\n    elif i % 3 == 0:\n        print("Fizz")\n    elif i % 5 == 0:\n        print("Buzz")\n    else:\n        print(i)',
+    explanation: 'Linha 1 → for i in range(1, 31): percorre 1 a 30.\nLinha 2 → if i % 15 == 0: múltiplos de 15 são múltiplos de 3 E 5 — precisa vir primeiro!\nLinha 3 → print("FizzBuzz"): imprime o caso especial.\nLinha 4 → elif i % 3 == 0: múltiplos de 3.\nLinha 6 → elif i % 5 == 0: múltiplos de 5.\nLinha 8 → else: nenhum dos casos — imprime o próprio número.\nA ordem dos if/elif importa: se testássemos % 3 antes de % 15, o FizzBuzz nunca apareceria.',
     check: (output) => {
       const lines = output.trim().split('\n').map(s=>s.trim());
       return lines.length === 30 && lines[2] === 'Fizz' && lines[4] === 'Buzz' &&
@@ -363,6 +352,7 @@ const EXERCISES = [
     example: 'Saída esperada: 5',
     hint: 'Defina <code>vogais = "aeiouáéíóú"</code> e conte com um laço ou <code>sum()</code>.',
     solution: 'def contar_vogais(texto):\n    vogais = "aeiouáéíóúàèìòùâêîôûãõ"\n    return sum(1 for c in texto.lower() if c in vogais)\nprint(contar_vogais("programação"))',
+    explanation: 'Linha 1 → def contar_vogais(texto): recebe uma string.\nLinha 2 → vogais = "...": string com todas as vogais (incluindo acentuadas) para comparar.\nLinha 3 → return sum(1 for c in texto.lower() ...): texto.lower() deixa tudo minúsculo; o generator percorre cada caractere e devolve 1 quando é vogal; sum() soma tudo.\nLinha 4 → print(contar_vogais("programação")): retorna 5.',
     check: (output) => output.trim() === '5'
   },
   {
@@ -370,8 +360,9 @@ const EXERCISES = [
     title: 'Bubble Sort manual',
     desc: 'Ordene a lista <code>[64, 34, 25, 12, 22, 11, 90]</code> usando o algoritmo Bubble Sort (sem usar <code>sorted()</code>). Imprima a lista final.',
     example: 'Saída esperada: [11, 12, 22, 25, 34, 64, 90]',
-    hint: 'Laço externo de <code>0</code> a <code>n-1</code>, laço interno comparando elementos adjacentes e trocando se estiverem fora de ordem.',
+    hint: 'Laço externo de 0 a n-1, laço interno comparando elementos adjacentes e trocando se estiverem fora de ordem.',
     solution: 'lista = [64, 34, 25, 12, 22, 11, 90]\nn = len(lista)\nfor i in range(n):\n    for j in range(0, n - i - 1):\n        if lista[j] > lista[j + 1]:\n            lista[j], lista[j + 1] = lista[j + 1], lista[j]\nprint(lista)',
+    explanation: 'Linha 1 → lista = [...]: lista a ser ordenada.\nLinha 2 → n = len(lista): guarda o tamanho.\nLinha 3 → for i in range(n): laço externo — controla quantas passadas fazemos.\nLinha 4 → for j in range(0, n - i - 1): laço interno — compara pares adjacentes. O - i evita recomparar o que já está ordenado no final.\nLinha 5 → if lista[j] > lista[j + 1]: se o da esquerda for maior que o da direita...\nLinha 6 → lista[j], lista[j+1] = lista[j+1], lista[j]: ...troca os dois de lugar (tupla).\nLinha 7 → print(lista): imprime a lista já ordenada.',
     check: (output) => output.replace(/\s/g,'') === '[11,12,22,25,34,64,90]'
   },
   {
@@ -381,18 +372,17 @@ const EXERCISES = [
     example: 'Saída esperada: 1024',
     hint: 'Caso base: se <code>exp == 0</code>, retorne <code>1</code>. Senão, retorne <code>base * potencia(base, exp - 1)</code>.',
     solution: 'def potencia(base, exp):\n    if exp == 0:\n        return 1\n    return base * potencia(base, exp - 1)\nprint(potencia(2, 10))',
+    explanation: 'Linha 1 → def potencia(base, exp): função recursiva (chama a si mesma).\nLinha 2 → if exp == 0: caso base — qualquer número elevado a 0 é 1.\nLinha 3 → return 1: encerra a recursão.\nLinha 4 → return base * potencia(base, exp - 1): reduz o expoente em 1 e multiplica pela base. A recursão vai "desenrolando" até o caso base.\nLinha 5 → print(potencia(2, 10)): 2 × 2 × ... (10 vezes) = 1024.',
     check: (output) => output.trim() === '1024'
   }
 ];
 
-// ===================== ESTADO =====================
 let pyodide = null;
 let pyodideReady = false;
 let currentExercise = null;
 let currentFilter = 'all';
 let solved = new Set(JSON.parse(localStorage.getItem('pypraticar_solved') || '[]'));
 
-// ===================== INICIALIZAÇÃO =====================
 async function initPyodide() {
   try {
     pyodide = await loadPyodide();
@@ -414,8 +404,7 @@ function renderFilters() {
     { key: 'dificil', label: '🔴 Difícil' },
     { key: 'impossivel', label: '🟣 Impossível' }
   ];
-  const container = document.getElementById('filters');
-  container.innerHTML = levels.map(l =>
+  document.getElementById('filters').innerHTML = levels.map(l =>
     `<button class="filter-btn ${currentFilter === l.key ? 'active' : ''}"
              onclick="setFilter('${l.key}')">${l.label}</button>`
   ).join('');
@@ -428,12 +417,11 @@ function setFilter(key) {
 }
 
 function renderExercises() {
-  const list = document.getElementById('exerciseList');
   const filtered = currentFilter === 'all'
     ? EXERCISES
     : EXERCISES.filter(e => e.level === currentFilter);
 
-  list.innerHTML = filtered.map(ex => {
+  document.getElementById('exerciseList').innerHTML = filtered.map(ex => {
     const isSolved = solved.has(ex.id);
     return `
       <div class="exercise-card ${isSolved ? 'solved-card' : ''}"
@@ -447,13 +435,10 @@ function renderExercises() {
       </div>
     `;
   }).join('');
-
   updateStats();
 }
 
-function capitalize(s) {
-  return s.charAt(0).toUpperCase() + s.slice(1);
-}
+function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
 function updateStats() {
   const total = EXERCISES.length;
@@ -464,7 +449,6 @@ function updateStats() {
     Math.round((solvedCount / total) * 100) + '%';
 }
 
-// ===================== MODAL =====================
 function openExercise(id) {
   currentExercise = EXERCISES.find(e => e.id === id);
   document.getElementById('modalTitle').textContent =
@@ -487,30 +471,24 @@ function closeModal() {
   document.getElementById('modalOverlay').classList.remove('open');
 }
 
-// ===================== EXECUÇÃO =====================
 async function testAnswer() {
   if (!pyodideReady) {
     showOutput('⏳ Aguarde o Python carregar...', 'error');
     return;
   }
-
   const code = document.getElementById('codeEditor').value;
   if (!code.trim()) {
     showOutput('⚠️ Escreva algum código antes de testar.', 'error');
     return;
   }
-
   const btn = document.getElementById('btnTest');
   btn.disabled = true;
   btn.textContent = '⏳ Testando...';
-
   try {
-    // Captura stdout do Python
     pyodide.runPython(`
 import sys, io
 sys.stdout = io.StringIO()
     `);
-
     await pyodide.runPythonAsync(code);
     const output = pyodide.runPython(`sys.stdout.getvalue()`);
     pyodide.runPython(`sys.stdout = sys.__stdout__`);
@@ -539,6 +517,14 @@ function showHint() {
   showOutput('💡 DICA:\n' + currentExercise.hint, 'hint');
 }
 
+function showExplanation() {
+  if (!currentExercise.explanation) {
+    showOutput('Este exercício ainda não tem explicação.', 'hint');
+    return;
+  }
+  showOutput('📚 EXPLICAÇÃO PASSO A PASSO:\n\n' + currentExercise.explanation, 'explain');
+}
+
 function showSolution() {
   if (!confirm('Tem certeza? Ver a solução antes de tentar reduz o aprendizado.')) return;
   showOutput('📖 SOLUÇÃO:\n' + currentExercise.solution, 'solution');
@@ -552,21 +538,17 @@ function showOutput(text, type) {
 }
 
 function hideOutput() {
-  const out = document.getElementById('output');
-  out.className = 'output';
+  document.getElementById('output').className = 'output';
 }
 
-// ===================== START =====================
 renderFilters();
 renderExercises();
 initPyodide();
 
-// Fecha modal com ESC
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeModal();
 });
 
-// Salva código ao digitar
 document.getElementById('codeEditor').addEventListener('input', e => {
   if (currentExercise) {
     localStorage.setItem('pypraticar_code_' + currentExercise.id, e.target.value);
